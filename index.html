@@ -231,6 +231,60 @@ if (location.hostname === "connecting-the-dots-ncs.vercel.app") {
 }
 </script>
 <!-- End Cloudflare Web Analytics -->
+<!-- Optional Google Analytics: Connecting the Dots only -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hostname !== 'connecting-the-dots-ncs.vercel.app') return;
+  const key = 'ctd-analytics-consent-v1', id = 'G-VESB66KD82';
+  let choice = null;
+  try { choice = localStorage.getItem(key); } catch (_) {}
+  function enable() {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    gtag('js',new Date());
+    gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:'',send_page_view:true});
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id='+id;
+    document.head.appendChild(tag);
+  }
+  const panel = document.createElement('section');
+  panel.setAttribute('aria-label','Analytics privacy choices');
+  panel.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;max-width:420px;z-index:10000;background:white;color:#14233b;border:1px solid #cbd5e1;border-radius:10px;padding:16px;box-shadow:0 4px 20px #0002;font:14px/1.5 system-ui,sans-serif';
+  const msg = document.createElement('p');
+  msg.textContent='Optional Google Analytics cookies help us estimate visitor numbers. Google processes analytics data. You can decline or change your choice at any time.';
+  panel.appendChild(msg);
+  const link = document.createElement('a');
+  link.href='https://policies.google.com/privacy'; link.textContent='Google privacy policy'; link.target='_blank'; link.rel='noopener noreferrer';
+  panel.appendChild(link);
+  function choose(value) {
+    try { localStorage.setItem(key,value); } catch (_) { if(value==='yes' && choice!=='yes') enable(); panel.hidden=true; return; }
+    if(value==='no') {
+      window['ga-disable-'+id]=true;
+      document.cookie.split(';').forEach(function(c) {
+        const name=c.split('=')[0].trim();
+        if(name==='_ga'||name.indexOf('_ga_')===0) {
+          document.cookie=name+'=; Max-Age=0; path=/';
+          document.cookie=name+'=; Max-Age=0; path=/; domain='+location.hostname;
+        }
+      });
+    }
+    if(value!==choice) location.reload(); else panel.hidden=true;
+  }
+  [['Accept analytics','yes'],['Decline analytics','no']].forEach(function(pair) {
+    const b=document.createElement('button'); b.type='button'; b.textContent=pair[0];
+    b.style.cssText='margin:6px;padding:8px 12px;border:1px solid #64748b;border-radius:5px;background:white;color:#14233b';
+    b.onclick=function(){choose(pair[1]);}; panel.appendChild(b);
+  });
+  const settings=document.createElement('button'); settings.type='button'; settings.textContent='Analytics preferences';
+  settings.style.cssText='display:block;margin:12px auto;padding:8px 12px;background:white;color:#14233b;border:1px solid #cbd5e1;border-radius:5px';
+  settings.onclick=function(){panel.hidden=false;};
+  document.body.appendChild(settings); document.body.appendChild(panel);
+  panel.hidden=choice==='yes'||choice==='no';
+  if(choice==='yes') enable();
+});
+</script>
 </head>
 <body>
   <a class="skip" href="#pages">Skip to proposal pages</a>
