@@ -219,6 +219,18 @@
     }
   </style>
   <script src="/listen.js?v=93" defer></script>
+
+<!-- Cloudflare Web Analytics -->
+<script type="module">
+if (location.hostname === "connecting-the-dots-ncs.vercel.app") {
+  const beacon = document.createElement('script');
+  beacon.type = 'module';
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.setAttribute('data-cf-beacon', '{"token":"575fbfbd372948db89677283487de8db"}');
+  document.head.appendChild(beacon);
+}
+</script>
+<!-- End Cloudflare Web Analytics -->
 </head>
 <body>
   <a class="skip" href="#pages">Skip to proposal pages</a>
