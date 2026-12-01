@@ -327,6 +327,30 @@ document.addEventListener('DOMContentLoaded', function () {
       <a class="quiet-link" href="#full-proposal">Read the full proposal ↓</a>
     </section>
 
+    <section id="learning-pilot" aria-labelledby="learningPurposeHeading">
+      <p class="eyebrow">The learning purpose</p>
+      <h2 id="learningPurposeHeading">What works, for whom, and what needs to change?</h2>
+      <p>The purpose of the pilot is to learn how coordinated support can improve people’s lives. By following families and the decisions affecting them over six months, we can identify what works, for whom, and what needs to change before we take it further.</p>
+      <p>Explore the illustration below: move the pink slider through six months, then select either dot to follow both matched families. Their journeys bring medical care, housing, benefits, support and personal goals into the same picture.</p>
+      <p class="source"><strong>Illustrative demonstration only.</strong> All families, events and wellbeing scores are fictional. This shows one possible scenario, not research findings or a forecast.</p>
+      <iframe id="pairedLearningFrame" src="paired-family-learning.html?v=1" title="Interactive paired-family learning demonstration" style="display:block;width:100%;max-width:736px;height:920px;border:0;margin:24px auto" loading="eager"></iframe>
+      <script>
+        window.addEventListener('message',function(event){
+          var frame=document.getElementById('pairedLearningFrame');
+          if(frame && event.source===frame.contentWindow && event.origin===location.origin && event.data && event.data.type==='ctd-paired-height' && Number.isFinite(event.data.height)){
+            frame.style.height=Math.max(400,Math.min(1800,event.data.height+2))+'px';
+          }
+        });
+      </script>
+      <noscript><p><a href="paired-family-learning.html">Open the paired-family demonstration</a>. JavaScript is needed to move the timeline.</p></noscript>
+      <div class="story-grid">
+        <div><h3>Comparable circumstances. Different support.</h3><p>The proposed approach groups families by comparable needs and agreed goals, then matches them in pairs. Within each pair, one family would be randomly allocated to connected support alongside usual services; the other would continue receiving usual support. Measures, eligibility and allocation would be agreed through the research protocol.</p></div>
+        <div><h3>Learn across boroughs.</h3><p>Shared measures would allow participating boroughs to compare experiences and investigate promising practices. Where family journeys diverge, the decision history helps us explore possible explanations. A difference between two families alone does not establish which decision caused it.</p></div>
+      </div>
+      <p>Progress could mean greater independence, education, training or work where appropriate. Maintaining a safe home, sustainable care and wellbeing may be just as important. We would examine families who improve, remain stable or experience difficulties.</p>
+      <p class="source">The illustration shows 20 matched pairs: 40 families in one borough. Repeating that scale across five boroughs would mean 100 pairs, or 200 families. Final study size and design require feasibility and statistical advice; this demonstration does not change the agreed study protocol. The blue line here marks no change from each family’s starting wellbeing, rather than the NHS pathway or economic break-even used in the other charts.</p>
+    </section>
+
     <section aria-labelledby="problemHeading">
       <p class="eyebrow">01 · The national opportunity</p>
       <h2 id="problemHeading">The problem we’re solving: families are carrying the connections.</h2>
